@@ -1,0 +1,57 @@
+# Backstage Catalog Entity
+# This file registers the S3 bucket as a component in Backstage
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: s3-quanghung
+  title: S3 Bucket - quanghung
+  description: hello
+
+  annotations:
+    # Kubernetes plugin - view resources
+    backstage.io/kubernetes-id: s3-quanghung
+    backstage.io/kubernetes-namespace: default
+    
+    # ArgoCD plugin - view sync status
+    argocd/app-name: s3-quanghung
+    
+    # GitHub integration
+    github.com/project-slug: manifest-crossplane-poc/infra-s3-quanghung
+    
+    # Techdocs (optional)
+    backstage.io/techdocs-ref: dir:.
+  
+  labels:
+    environment: dev
+    resource-type: s3-bucket
+    provider: aws
+  
+  tags:
+    - aws
+    - s3
+    - storage
+    - crossplane
+    - dev
+  
+  links:
+    - url: https://console.aws.amazon.com/s3/buckets/quanghung
+      title: AWS Console
+      icon: cloud
+    - url: https://argocd.example.com/applications/s3-quanghung
+      title: ArgoCD Application
+      icon: dashboard
+
+spec:
+  type: resource
+  lifecycle: production
+  owner: group:default/platform-team
+  system: infrastructure
+  
+  # Dependencies (optional)
+  # dependsOn:
+  #   - resource:aws-vpc
+  
+  # APIs provided (optional)
+  # providesApis:
+  #   - s3-api
